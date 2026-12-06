@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shared Spaces | Visual Analytics</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <main>
+        <header>
+            <div class="eyebrow">CS 424 · Assignment 4</div>
+            <h1>Shared Spaces</h1>
+            <p>Exploring occupancy, noise and activity across four shared spaces.</p>
+        </header>
+
+        <section class="summary">
+            <div class="metric">
+                <span>Observations</span>
+                <strong id="observation-count">—</strong>
+            </div>
+            <div class="metric">
+                <span>Spaces</span>
+                <strong id="space-count">—</strong>
+            </div>
+            <div class="metric">
+                <span>Sessions</span>
+                <strong id="session-count">—</strong>
+            </div>
+            <div class="metric">
+                <span>Mean people count</span>
+                <strong id="mean-count">—</strong>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Explore the observations</h2>
+            <p class="description">
+                Highlight sessions where a selected space meets a noise
+                condition. Select an observation in either visualization
+                to inspect its details.
+            </p>
+
+            <div class="controls">
+                <label>
+                    Noise reference space
+                    <select id="noise-space"></select>
+                </label>
+                <label>
+                    Noise condition
+                    <select id="noise-level"></select>
+                </label>
+                <label>
+                    Focus space
+                    <select id="focus-space"></select>
+                </label>
+                <button id="reset">Reset all</button>
+            </div>
+
+            <p id="selection-status" class="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Occupancy across sessions</h2>
+            <p class="description">
+                Color intensity represents people count. Each cell also
+                displays the recorded noise category.
+            </p>
+            <div id="heatmap" class="chart"></div>
+            <div id="heatmap-legend" class="legend"></div>
+        </section>
+
+        <div class="two-column">
+            <section class="panel">
+                <h2>Occupancy distribution</h2>
+                <p class="description">
+                    Compare individual observations, medians and ranges.
+                    Select a point to locate it in the heatmap.
+                </p>
+                <div id="distribution" class="chart"></div>
+                <div id="space-statistics"></div>
+            </section>
+
+            <section class="panel">
+                <h2>Observation details</h2>
+                <div id="details" aria-live="polite">
+                    <p>Select a heatmap cell or distribution point.</p>
+                </div>
+                <button id="clear-selection">Clear selection</button>
+            </section>
+        </div>
+
+        <section class="panel">
+            <h2>Compare two sessions</h2>
+            <p class="description">
+                Compare recorded people counts and calculate changes
+                for each space between two observation sessions.
+            </p>
+            <div class="controls">
+                <label>
+                    Reference session
+                    <select id="session-a"></select>
+                </label>
+                <label>
+                    Comparison session
+                    <select id="session-b"></select>
+                </label>
+            </div>
+            <div id="comparison" class="chart"></div>
+            <div id="comparison-summary"></div>
+        </section>
+
+        <section class="panel">
+            <h2>Noise and occupancy</h2>
+            <p class="description">
+                Compare observed people counts across noise categories.
+            </p>
+            <div id="noise-statistics"></div>
+        </section>
+
+        <footer>
+            28 observations collected across seven sessions.
+            Counts represent recorded people, not capacity-based
+            occupancy rates. Noise categories are observational.
+        </footer>
+
+        <p id="error" role="alert" hidden></p>
+    </main>
+</body>
+</html>
