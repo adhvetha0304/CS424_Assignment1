@@ -1,0 +1,220 @@
+{
+  "dataset": {
+    "observations": 28,
+    "spaces": 4,
+    "sessions": 7,
+    "total_recorded_count": 75,
+    "overall_mean": 2.6786
+  },
+  "finding_1_space_usage": {
+    "space_statistics": {
+      "Study Lounge 1": {
+        "n": 7,
+        "mean": 0.4286,
+        "median": 0,
+        "min": 0,
+        "max": 1,
+        "total": 3,
+        "empty_sessions": 4,
+        "mean_without_maximum": 0.3333,
+        "mean_without_session_5": 0.5
+      },
+      "Study Lounge 2": {
+        "n": 7,
+        "mean": 1,
+        "median": 1,
+        "min": 0,
+        "max": 2,
+        "total": 7,
+        "empty_sessions": 3,
+        "mean_without_maximum": 0.8333,
+        "mean_without_session_5": 1.1667
+      },
+      "Gym": {
+        "n": 7,
+        "mean": 3.7143,
+        "median": 3,
+        "min": 0,
+        "max": 10,
+        "total": 26,
+        "empty_sessions": 1,
+        "mean_without_maximum": 2.6667,
+        "mean_without_session_5": 3.5
+      },
+      "Common Area": {
+        "n": 7,
+        "mean": 5.5714,
+        "median": 5,
+        "min": 1,
+        "max": 14,
+        "total": 39,
+        "empty_sessions": 0,
+        "mean_without_maximum": 4.1667,
+        "mean_without_session_5": 4.1667
+      }
+    },
+    "matched_common_area_vs_gym": {
+      "common_higher": 5,
+      "equal": 1,
+      "gym_higher": 1
+    }
+  },
+  "finding_2_noise_and_occupancy": {
+    "noise_statistics": {
+      "Quiet": {
+        "n": 20,
+        "mean": 1.1,
+        "median": 1.0,
+        "min": 0,
+        "max": 4
+      },
+      "Moderate": {
+        "n": 5,
+        "mean": 4.2,
+        "median": 5,
+        "min": 2,
+        "max": 5
+      },
+      "Loud": {
+        "n": 3,
+        "mean": 10.6667,
+        "median": 10,
+        "min": 8,
+        "max": 14
+      }
+    },
+    "gym_observations_with_two_people": [
+      {
+        "observation_id": 15,
+        "date": "2026-09-29",
+        "day_of_week": "Tuesday",
+        "time": "3 PM",
+        "time_period": "Afternoon",
+        "space": "Gym",
+        "space_type": "Fitness",
+        "people_count": 2,
+        "noise_level": "Quiet",
+        "main_activity": "Exercising",
+        "context_notes": "Treadmill walking",
+        "session_id": 4,
+        "session_label": "S4: 2026-09-29 3 PM"
+      },
+      {
+        "observation_id": 25,
+        "date": "2026-10-03",
+        "day_of_week": "Saturday",
+        "time": "5:50 PM",
+        "time_period": "Evening",
+        "space": "Gym",
+        "space_type": "Fitness",
+        "people_count": 2,
+        "noise_level": "Moderate",
+        "main_activity": "Exercising",
+        "context_notes": "Background gym music; weekend",
+        "session_id": 7,
+        "session_label": "S7: 2026-10-03 5:50 PM"
+      }
+    ],
+    "quiet_gym_sessions": [
+      2,
+      4,
+      6
+    ],
+    "conditional_space_statistics": {
+      "Study Lounge 1": {
+        "n": 3,
+        "mean": 0.6667,
+        "median": 1,
+        "min": 0,
+        "max": 1
+      },
+      "Study Lounge 2": {
+        "n": 3,
+        "mean": 1,
+        "median": 1,
+        "min": 0,
+        "max": 2
+      },
+      "Gym": {
+        "n": 3,
+        "mean": 1.6667,
+        "median": 2,
+        "min": 0,
+        "max": 3
+      },
+      "Common Area": {
+        "n": 3,
+        "mean": 4.3333,
+        "median": 4,
+        "min": 1,
+        "max": 8
+      }
+    }
+  },
+  "finding_3_session_comparison": {
+    "space_changes": {
+      "Study Lounge 1": {
+        "session_5": 0,
+        "session_6": 1,
+        "change": 1,
+        "session_5_notes": "Event occurring in connected main lobby",
+        "session_6_notes": "Heavy rain outside"
+      },
+      "Study Lounge 2": {
+        "session_5": 0,
+        "session_6": 1,
+        "change": 1,
+        "session_5_notes": "Event occurring in connected main lobby",
+        "session_6_notes": "Heavy rain outside"
+      },
+      "Gym": {
+        "session_5": 5,
+        "session_6": 0,
+        "change": -5,
+        "session_5_notes": "",
+        "session_6_notes": "Heavy rain outside; space empty"
+      },
+      "Common Area": {
+        "session_5": 14,
+        "session_6": 1,
+        "change": -13,
+        "session_5_notes": "14 people present at observation time; people were coming and going during the event",
+        "session_6_notes": "Heavy rain outside; one person reading a book"
+      }
+    },
+    "total_session_5": 19,
+    "total_session_6": 3,
+    "total_change": -16,
+    "percentage_change": -84.2105
+  },
+  "unresolved_time_of_day_question": {
+    "sessions_by_time_period": {
+      "Evening": 5,
+      "Morning": 1,
+      "Afternoon": 1
+    },
+    "gym_statistics_by_time_period": {
+      "Morning": {
+        "n": 1,
+        "mean": 10,
+        "median": 10,
+        "min": 10,
+        "max": 10
+      },
+      "Afternoon": {
+        "n": 1,
+        "mean": 2,
+        "median": 2,
+        "min": 2,
+        "max": 2
+      },
+      "Evening": {
+        "n": 5,
+        "mean": 2.8,
+        "median": 3,
+        "min": 0,
+        "max": 5
+      }
+    }
+  }
+}
