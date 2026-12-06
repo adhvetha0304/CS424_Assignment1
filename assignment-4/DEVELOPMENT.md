@@ -20,3 +20,116 @@ The original CSV and its Assignment 4 copy are byte-for-byte identical.
 Two pre-existing untracked files outside assignment-4 were identified and left untouched.
 
 No substantive technical challenges have been encountered at this stage.
+
+## Dashboard implementation
+
+Implemented three complementary views using HTML, CSS, JavaScript and SVG:
+
+- Occupancy heatmap with noise labels
+- Occupancy distribution with individual observations, medians and ranges
+- Two-session comparison with calculated differences
+
+The heatmap design and noise-based session highlighting extend the previous assignments. Native SVG was chosen instead of Vega-Lite for direct control over shared selections and chart rendering without additional dependencies.
+
+All views use the same observation IDs. A shared state object manages observation selection, noise conditions, space focus and comparison sessions.
+
+The comparison view includes all four spaces independently of the noise focus. This allows two complete sessions to be compared while investigating a separate noise condition.
+
+## Technical challenge 1: Overlapping observations
+
+### Problem
+
+During the initial browser inspection, observations with identical people counts partially overlapped in the distribution chart. This made individual observations harder to distinguish and select.
+
+### Initial approach
+
+The original implementation used session order to assign vertical offsets to observations within each space. Although this preserved their horizontal positions, adjacent observations with equal counts could still overlap.
+
+### Alternatives
+
+Horizontal jitter would separate observations but would also visually shift their actual people counts. Aggregating repeated observations into one mark would reduce overlap but make individual selection and contextual details less direct.
+
+### Resolution
+
+Observations are grouped by space and people count. Repeated counts receive deterministic vertical offsets with 14 SVG units between points. The space rows were also given additional vertical room.
+
+The horizontal position still represents the exact recorded people count. Each observation retains its unique ID and remains individually selectable.
+
+### Verification and lessons
+
+The updated distribution was inspected in the browser. Repeated counts were visually separated, and baseline summary statistics remained unchanged.
+
+This showed that point placement affects interaction as well as appearance. For a small dataset, retaining individual observations is useful because their contextual notes can explain differences that aggregate statistics cannot.
+
+The vertical offsets are for separation only and do not encode time or another measured variable.
+
+## Technical challenge 2: Consistent heatmap color encoding
+
+### Problem
+
+The initial heatmap assigned occupancy counts to discrete color shades, but the legend displayed individual numeric values rather than the intervals represented by those shades.
+
+This made the relationship between the legend and the actual encoding less explicit.
+
+### Initial approach
+
+The original color function divided counts into palette positions using a scaled numeric index. The legend was constructed separately using representative values.
+
+### Alternatives
+
+A continuous color scale could represent occupancy intensity, but explicit intervals are easier to interpret for this small integer-valued dataset. Maintaining separate legend thresholds would also introduce the possibility of inconsistencies.
+
+### Resolution
+
+The revised implementation defines a single heatBins array containing the upper bound, label and color for each interval.
+
+Both the heatmap and legend use this array. The intervals are 0, 1-2, 3-5, 6-8, 9-11 and 12-14.
+
+Exact people counts remain visible inside every cell.
+
+### Verification and lessons
+
+JavaScript syntax validation passed. Browser inspection confirmed that the updated legend displayed the intended intervals and that the heatmap retained the correct numeric values.
+
+The main lesson was to derive the legend and visual encoding from the same definition rather than maintaining two separate mappings.
+
+The intervals are based on the observed count range in this dataset.
+
+Both visualization refinements are included in commit d530014.
+
+## Browser verification
+
+The following checks were performed using the running application:
+
+| Test | Observed result |
+| --- | --- |
+| Initial dashboard | 28 observations, 4 spaces, 7 sessions, mean 2.68 |
+| Quiet Gym condition | Sessions 2, 4 and 6 highlighted; 12 observations in focus |
+| Conditional mean | 1.92 |
+| Heatmap selection | Observation 8 selected in the heatmap and distribution |
+| Reverse selection | Observation 11 selected from the distribution and highlighted in the heatmap |
+| Selection outside focus | Details updated while the focused observation count remained unchanged |
+| Empty noise category | Undefined statistics displayed as a dash |
+| No matching sessions | Study Lounge 1 and Loud returned zero observations |
+| Reset | Original observation counts and mean restored |
+| Session 5 and 6 comparison | Total recorded counts of 19 and 3; change of -16 |
+| Revised heatmap legend | Explicit count intervals displayed |
+| Revised distribution | Repeated counts visually separated |
+
+Further regression checks are required for individual stacked point selection, comparison session changes and keyboard interaction.
+
+## Reproducible analysis
+
+Created analysis/findings.py to calculate findings independently from the JavaScript interface using the original processed CSV.
+
+The analysis includes:
+
+- Space-level occupancy distributions and sensitivity checks
+- Matched comparisons across observation sessions
+- Noise category statistics and contextual exceptions
+- October 1 session comparisons
+- Time-of-day sampling limitations
+
+All analytical assertions passed. Results were saved to analysis/results.json.
+
+The analysis is recorded in commit 8f42648.
