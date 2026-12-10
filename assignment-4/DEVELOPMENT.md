@@ -133,3 +133,22 @@ The analysis includes:
 All analytical assertions passed. Results were saved to analysis/results.json.
 
 The analysis is recorded in commit 8f42648.
+
+## Final manual regression tests
+
+Additional browser tests were performed after the visualization refinements.
+
+| Test | Observed result |
+| --- | --- |
+| Reverse session comparison | S6 to S5: total count increased from 3 to 19, change +16, percentage change 533.3% |
+| Identical session comparison | S5 to S5: all differences zero, percentage change 0.0% |
+| Space focus | Gym: 7 observations, 1 space, 7 sessions, mean 3.71 |
+| Stacked point selection | Observation 15 selected in the distribution and corresponding S4 Gym cell highlighted |
+| Observation details | Two people, Quiet, exercising, treadmill walking |
+| Clear selection | Selection removed while Gym focus remained active |
+| Keyboard selection | Observation 2 selected using keyboard interaction |
+| Final reset | 28 observations, 4 spaces, 7 sessions, mean 2.68 |
+
+The observed results matched the expected results. The manual tests confirmed that selection, filtering, session comparison and reset behavior continued to work after the visualization refinements.
+
+Screenshots were captured during testing.
