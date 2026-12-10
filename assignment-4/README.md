@@ -14,6 +14,10 @@ My main goal was to understand whether the observed patterns were consistent acr
 
 ## Running the Application
 
+**[Open the live dashboard](https://adhvetha0304.github.io/CS424_Assignment1/assignment-4/index.html)**
+
+The dashboard can be accessed directly through GitHub Pages without installing any packages.
+
 The application uses Python, HTML, CSS, JavaScript and SVG. Python 3 and a modern browser are required. No additional packages need to be installed.
 
 From the root of the repository, run:
@@ -23,7 +27,7 @@ python assignment-4/build_dashboard.py
 python -m http.server 8000 --directory assignment-4
 ```
 
-Open http://localhost:8000 in a browser.
+For local execution, open `http://localhost:8000` after starting the server.
 
 For GitHub Codespaces, use:
 

@@ -105,6 +105,10 @@ The [Assignment 4 report](assignment-4/README.md) includes the final interface, 
 
 ### Running the Final Dashboard
 
+**[Open the live dashboard](https://adhvetha0304.github.io/CS424_Assignment1/assignment-4/index.html)**
+
+The dashboard can be accessed directly through GitHub Pages without installing any packages.
+
 From the repository root, run:
 
 ```bash
@@ -112,7 +116,7 @@ python assignment-4/build_dashboard.py
 python -m http.server 8000 --directory assignment-4
 ```
 
-Open http://localhost:8000 in a browser.
+For local execution, open `http://localhost:8000` after starting the server.
 
 The Assignment 4 dashboard does not require additional Python packages or external visualization libraries.
 
