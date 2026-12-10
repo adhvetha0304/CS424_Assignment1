@@ -25,7 +25,8 @@ const state = {
     noiseLevel: "All",
     focusSpace: "All",
     sessionA: 5,
-    sessionB: 6
+    sessionB: 6,
+    excludedSession: 0
 };
 
 function mean(values) {
@@ -199,6 +200,23 @@ function setupControls() {
         render();
     };
 
+
+    populateSelect("exclude-session", [
+        {value: 0, label: "Include all sessions"},
+        ...sessions
+    ], state.excludedSession);
+
+    $("exclude-session").onchange = event => {
+        state.excludedSession = Number(event.target.value);
+        render();
+    };
+
+    $("reset-sensitivity").onclick = () => {
+        state.excludedSession = 0;
+        $("exclude-session").value = 0;
+        render();
+    };
+
     $("clear-selection").onclick = () => {
         state.selected = null;
         render();
@@ -211,7 +229,8 @@ function setupControls() {
             noiseLevel: "All",
             focusSpace: "All",
             sessionA: 5,
-            sessionB: 6
+            sessionB: 6,
+            excludedSession: 0
         });
 
         setupControls();
@@ -293,6 +312,13 @@ function renderHeatmap() {
         content += text(x + cellWidth / 2, 37,
             row.time, 11, "middle");
 
+        if (session.id === state.excludedSession) {
+            content += `<rect x="${x + 3}" y="4"
+                width="${cellWidth - 6}" height="48"
+                rx="5" fill="none" stroke="#B45309"
+                stroke-width="2.5" stroke-dasharray="5 3"/>`;
+        }
+
         if (session.id === state.sessionA) {
             content += text(x + 11, 50, "A", 10, "start", "bold");
         }
@@ -349,7 +375,8 @@ function renderHeatmap() {
             </span>`
         ).join("") +
         `<span>People count · A/B = comparison sessions</span>` +
-        `<span>Muted cells = outside current focus</span>`;
+        `<span>Muted cells = outside current focus</span>
+        <span>Dashed amber header = sensitivity exclusion</span>`;
 
     bindMarks("heatmap");
 }
@@ -625,6 +652,197 @@ function renderNoiseStatistics() {
     );
 }
 
+
+function spaceMeans(excludedSession = 0) {
+    return data.spaces.map(space => {
+        const values = data.observations.filter(row =>
+            row.space === space &&
+            row.session_id !== excludedSession
+        ).map(row => row.people_count);
+
+        return {
+            space,
+            n: values.length,
+            mean: mean(values)
+        };
+    });
+}
+
+function rankedSpaces(rows) {
+    const sorted = [...rows].sort((a, b) => b.mean - a.mean);
+
+    return sorted.map((row, i) => ({
+        ...row,
+        rank: sorted.findIndex(r =>
+            Math.abs(r.mean - row.mean) < 1e-10
+        ) + 1
+    }));
+}
+
+function sensitivityResults() {
+    const original = rankedSpaces(spaceMeans());
+    const adjusted = rankedSpaces(spaceMeans(state.excludedSession));
+
+    return data.spaces.map(space => {
+        const a = original.find(row => row.space === space);
+        const b = adjusted.find(row => row.space === space);
+        const change = b.mean - a.mean;
+
+        return {
+            space,
+            original: a.mean,
+            adjusted: b.mean,
+            change,
+            percent: a.mean ? change / a.mean * 100 : null,
+            originalRank: a.rank,
+            adjustedRank: b.rank
+        };
+    });
+}
+
+function robustnessResults() {
+    const original = spaceMeans();
+
+    const scenarios = data.sessions.map(session => ({
+        id: session.id,
+        rows: spaceMeans(session.id)
+    }));
+
+    return data.spaces.map(space => {
+        const baseline = original.find(r => r.space === space).mean;
+
+        const values = scenarios.map(scenario => {
+            const value = scenario.rows.find(r => r.space === space).mean;
+
+            return {
+                session: scenario.id,
+                mean: value,
+                change: value - baseline
+            };
+        });
+
+        const maxInfluence = Math.max(
+            ...values.map(row => Math.abs(row.change))
+        );
+
+        const influential = values.filter(row =>
+            Math.abs(Math.abs(row.change) - maxInfluence) < 1e-10
+        );
+
+        return {
+            space,
+            minimum: Math.min(...values.map(row => row.mean)),
+            maximum: Math.max(...values.map(row => row.mean)),
+            influentialSessions: influential.map(row => row.session),
+            maxInfluence
+        };
+    });
+}
+
+function signedDecimal(value) {
+    if (value === null) return "—";
+    if (Math.abs(value) < 1e-10) return "0.00";
+    return `${value > 0 ? "+" : ""}${value.toFixed(2)}`;
+}
+
+function renderSensitivity() {
+    const rows = sensitivityResults();
+    const robustness = robustnessResults();
+    const excluded = state.excludedSession;
+
+    const includedCount = data.sessions.length - (excluded ? 1 : 0);
+
+    const rankingChanged = rows.some(row =>
+        row.originalRank !== row.adjustedRank
+    );
+
+    $("sensitivity-status").textContent =
+        `${includedCount} of ${data.sessions.length} sessions included` +
+        ` | ${includedCount * data.spaces.length} observations` +
+        ` | Space rankings: ${rankingChanged ? "Changed" : "Unchanged"}` +
+        (excluded ? ` | Excluded: S${excluded}` : "");
+
+    const left = 155;
+    const right = 690;
+    const maximum = Math.max(
+        ...rows.map(row => row.original),
+        ...robustness.map(row => row.maximum)
+    );
+
+    const limit = Math.ceil(maximum);
+    const x = value => left + value / limit * (right - left);
+
+    let content = "";
+
+    for (let value = 0; value <= limit; value++) {
+        content += `<line x1="${x(value)}" y1="15"
+            x2="${x(value)}" y2="234" stroke="${colors.grid}"/>`;
+
+        content += text(x(value), 253, value, 12, "middle");
+    }
+
+    rows.forEach((row, i) => {
+        const y = 24 + i * 54;
+
+        content += text(4, y + 22, row.space, 13);
+
+        [row.original, row.adjusted].forEach((value, j) => {
+            const barY = y + j * 21;
+
+            content += `<rect x="${left}" y="${barY}"
+                width="${Math.max(0, x(value) - left)}"
+                height="16" rx="3"
+                fill="${j === 0 ? colors.blue : colors.lavender}">
+                <title>${escapeText(row.space)}: ${value.toFixed(2)}</title>
+                </rect>`;
+
+            content += text(x(value) + 7, barY + 12,
+                value.toFixed(2), 12);
+        });
+    });
+
+    content += text(420, 273, "Mean people count", 12, "middle");
+
+    $("sensitivity-chart").innerHTML = svg(770, 285, content) +
+        `<div class="legend">
+            <span class="legend-item">
+                <span class="swatch" style="background:${colors.blue}"></span>
+                Original mean
+            </span>
+            <span class="legend-item">
+                <span class="swatch" style="background:${colors.lavender}"></span>
+                Adjusted mean
+            </span>
+        </div>`;
+
+    renderTable("sensitivity-summary",
+        ["Space", "Original mean", "Adjusted mean",
+         "Change", "Change (%)", "Rank"],
+        rows.map(row => [
+            row.space,
+            format(row.original),
+            format(row.adjusted),
+            signedDecimal(row.change),
+            row.percent === null
+                ? "—"
+                : `${signedDecimal(row.percent)}%`,
+            `${row.originalRank} → ${row.adjustedRank}`
+        ])
+    );
+
+    renderTable("sensitivity-robustness",
+        ["Space", "Lowest mean", "Highest mean",
+         "Most influential session", "Maximum absolute change"],
+        robustness.map(row => [
+            row.space,
+            format(row.minimum),
+            format(row.maximum),
+            row.influentialSessions.map(id => `S${id}`).join(", "),
+            format(row.maxInfluence)
+        ])
+    );
+}
+
 function render() {
     renderSummary();
     renderHeatmap();
@@ -633,6 +851,7 @@ function render() {
     renderDetails();
     renderComparison();
     renderNoiseStatistics();
+    renderSensitivity();
 }
 
 async function init() {

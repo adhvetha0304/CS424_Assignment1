@@ -152,3 +152,30 @@ Additional browser tests were performed after the visualization refinements.
 The observed results matched the expected results. The manual tests confirmed that selection, filtering, session comparison and reset behavior continued to work after the visualization refinements.
 
 Screenshots were captured during testing.
+
+## Extra Credit: Sensitivity Analysis
+
+Added an interactive leave-one-session-out analysis to examine the robustness of the occupancy findings.
+
+The implementation calculates original and adjusted means, percentage changes, rankings, minimum and maximum adjusted means, and influential sessions. Tied influential sessions are retained. The excluded session is indicated in the heatmap without changing the original dashboard statistics.
+
+During initial browser testing, the new section appeared without populated controls. Opening the dashboard directly through the forwarded port and refreshing resolved the issue.
+
+### Verification
+
+| Test | Result |
+| --- | --- |
+| JavaScript syntax | Passed |
+| S3 exclusion | Gym mean 2.67; change -28.21% |
+| S5 exclusion | Common Area mean 4.17; change -25.21% |
+| Heatmap coordination | Excluded S5 header outlined in amber |
+| Restored baseline | Seven sessions, 28 observations and zero changes |
+| Independent mean and percentage calculations | All eight scenarios passed |
+| Ranking calculations | All eight scenarios passed |
+| Leave-one-session-out ranges | All four spaces passed |
+| Influential session calculations | All four spaces passed |
+| Screenshot verification | Four valid PNG files |
+
+The JavaScript calculations were compared against independent Python calculations using the same observation dataset. The occupancy ranking remained unchanged across all seven single-session exclusions.
+
+The sensitivity analysis measures robustness within the observed dataset rather than population-level uncertainty.

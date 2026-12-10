@@ -43,7 +43,7 @@ The calculated results are saved in [analysis/results.json](analysis/results.jso
 
 ## Task 1: Final Visual Analytics Interface
 
-The final interface includes three complementary visualizations that use the same dataset.
+The core interface includes three complementary visualizations that use the same dataset, with an additional sensitivity analysis described in the extra credit section.
 
 ![Dashboard overview](figures/dashboard_overview.png)
 
@@ -357,6 +357,49 @@ The main stages of development are documented through the following Git commits.
 | [results.json](analysis/results.json) | Numerical results |
 | [figures](figures/) | Supporting screenshots |
 | [DEVELOPMENT.md](DEVELOPMENT.md) | Development process and testing |
+
+## Extra Credit: Interactive Sensitivity Analysis
+
+To investigate Finding 1 further, I added an interactive sensitivity analysis that examines how individual observation sessions affect average occupancy and space rankings.
+
+Users can exclude any one of the seven sessions using a dropdown. The interface recalculates the mean people count for each space and displays the original and adjusted means, absolute and percentage changes, and changes in rankings. The excluded session is outlined in amber in the heatmap.
+
+![Sensitivity analysis excluding S5](figures/sensitivity_s5.png)
+
+*Figure 12. Occupancy comparison after excluding the October 1 evening event session.*
+
+Excluding S5 reduces the Common Area mean from 5.57 to 4.17, a decrease of 25.21%. However, the Common Area remains the highest-ranked space.
+
+![Sensitivity analysis excluding S3](figures/sensitivity_s3.png)
+
+*Figure 13. Occupancy comparison after excluding the September 29 morning session.*
+
+Excluding S3 reduces the Gym mean from 3.71 to 2.67, a decrease of 28.21%.
+
+### Leave-One-Session-Out Analysis
+
+The interface also calculates the results of excluding each session separately and identifies the sessions with the greatest absolute influence on each space's mean.
+
+| Space | Lowest mean | Highest mean | Most influential sessions |
+| --- | ---: | ---: | --- |
+| Study Lounge 1 | 0.33 | 0.50 | S1, S4, S6 |
+| Study Lounge 2 | 0.83 | 1.17 | S1, S2, S3, S4, S5, S7 |
+| Gym | 2.67 | 4.33 | S3 |
+| Common Area | 4.17 | 6.33 | S5 |
+
+The ranking remained unchanged across all seven individual session exclusions. This provides additional evidence that the original occupancy ranking was not dependent on a single observation session.
+
+![Linked heatmap indicator](figures/sensitivity_linked.png)
+
+*Figure 14. The dashed amber outline identifies the excluded session in the heatmap.*
+
+The sensitivity analysis is independent of the noise and space focus controls so that all four spaces are compared using the same set of sessions. Users can restore the original results without changing the dataset.
+
+The calculations were validated by comparing the JavaScript results with independent Python calculations for all eight scenarios, including the original baseline. All mean, percentage change, ranking and influence checks passed.
+
+Additional verification: [Restored baseline](figures/sensitivity_reset.png).
+
+**Limitations:** This analysis evaluates the influence of removing one observed session at a time. It does not provide confidence intervals, establish statistical significance or account for multiple simultaneous exclusions. The limited sampling schedule still prevents conclusions about long-term occupancy patterns.
 
 ## Conclusion
 

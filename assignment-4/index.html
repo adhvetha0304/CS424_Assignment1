@@ -119,6 +119,37 @@
             <div id="noise-statistics"></div>
         </section>
 
+
+        <section class="panel">
+            <h2>Sensitivity analysis</h2>
+            <p class="description">
+                Explore how individual sessions influence average occupancy
+                and the relative ranking of the four spaces.
+            </p>
+            <div class="controls">
+                <label>
+                    Exclude observation session
+                    <select id="exclude-session"></select>
+                </label>
+                <button id="reset-sensitivity">Restore all sessions</button>
+            </div>
+            <p id="sensitivity-status" class="status" aria-live="polite"></p>
+            <div id="sensitivity-chart" class="chart"></div>
+            <div id="sensitivity-summary"></div>
+
+            <h3>Leave-one-session-out analysis</h3>
+            <p class="description">
+                Compare the range of mean counts obtained by excluding
+                each session separately and identify the most influential
+                session for each space.
+            </p>
+            <div id="sensitivity-robustness"></div>
+            <p class="description">
+                These calculations measure sensitivity to the observed
+                sessions, not uncertainty about the wider population.
+            </p>
+        </section>
+
         <footer>
             28 observations collected across seven sessions.
             Counts represent recorded people, not capacity-based
