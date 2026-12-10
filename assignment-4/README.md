@@ -104,7 +104,7 @@ Based on the evaluation, the final interface includes three main improvements:
 
 I retained noise highlighting because the evaluation suggested that it was useful for conditional comparisons. However, learning effects and participant differences influenced the results. Since I did not conduct another user study, I cannot conclude that the final interface improves completion times.
 
-Previous interface: [Assignment 3 interactive visualization](../assignment3/visualization/interactive.html).
+Previous interface: [Assignment 3 interactive visualization](https://adhvetha0304.github.io/CS424_Assignment1/assignment3/visualization/interactive.html).
 
 ## Task 2: Findings
 
