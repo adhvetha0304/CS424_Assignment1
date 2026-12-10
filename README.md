@@ -1,14 +1,15 @@
 # CS 424: Shared Spaces Visualization
 
-This repository contains my work for CS 424 Assignments 1, 2, and 3. I collected 28 observations across seven sessions in four shared spaces and used the data to explore differences in occupancy, activity, and noise levels.
+This repository contains my work for CS 424 Assignments 1, 2, 3, and 4. I collected 28 observations across seven sessions in four shared spaces and used the data to explore differences in occupancy, activity, and noise levels.
 
-For Assignment 2, I explored different visualization approaches and developed an interactive visualization to compare occupancy across spaces and sessions while allowing individual observations to be examined in more detail.
+The project progressed from data collection and visualization design to participant evaluation and the development of an integrated visual analytics interface.
 
 ## Assignment Write-ups
 
-- [Assignment 1](data/assignment.md)
-- [Assignment 2](assignment2/assignment2.md)
-- [Assignment 3](assignment3/assignment3.md)
+- [Assignment 1: Data Collection](data/assignment.md)
+- [Assignment 2: Visualization Design](assignment2/assignment2.md)
+- [Assignment 3: Interaction and Evaluation](assignment3/assignment3.md)
+- [Assignment 4: Findings](assignment-4/README.md)
 
 ## Dataset
 
@@ -23,14 +24,20 @@ For Assignment 2, I explored different visualization approaches and developed an
 - Vega-Lite
 - JavaScript
 - HTML
+- CSS
+- SVG
 
 ## Setup and Reproduction
 
-Python dependencies are listed in `requirements.txt`.
+Python dependencies for the earlier assignments are listed in `requirements.txt`.
 
 ```bash
 python -m pip install -r requirements.txt
 ```
+
+## Assignment 2: Visualization Design
+
+For Assignment 2, I explored different visualization approaches and developed an interactive visualization to compare occupancy across spaces and sessions while allowing individual observations to be examined in more detail.
 
 The following scripts are run from the repository root, in order:
 
@@ -45,8 +52,6 @@ python scripts/build_iteration2.py
 
 These scripts prepare the dataset and generate the exploratory plots, visualization alternatives, and interactive HTML files.
 
-## Visualizations
-
 The exploratory plots are available in `assignment2/figures/eda/`, while the static visualization alternatives are in `assignment2/figures/alternatives/`.
 
 The interactive versions are:
@@ -54,45 +59,77 @@ The interactive versions are:
 - [Initial interactive design](https://adhvetha0304.github.io/CS424_Assignment1/assignment2/visualization/alternative_c.html)
 - [Iteration 1 — Individual observations](https://adhvetha0304.github.io/CS424_Assignment1/assignment2/visualization/iteration1.html)
 - [Iteration 2 — Coordinated overview and details](https://adhvetha0304.github.io/CS424_Assignment1/assignment2/visualization/iteration2.html)
-  
-**Current working design:** Iteration 2
 
-The final design includes a heatmap of occupancy across the four spaces and seven observation sessions. Selecting a cell displays the corresponding observation's date, time, occupancy, activity, noise level, and context notes.
+## Assignment 3: Interaction and Evaluation
 
-### Viewing the Interactive Visualization
+Assignment 3 compares static and interactive versions of the shared-spaces heatmap using a study with 10 participants.
 
-A local server can be started from the repository root using:
+See the [Assignment 3 report](assignment3/assignment3.md) for the study design, results and limitations.
+
+### Reproducing Assignment 3
+
+From the repository root, run:
+
+```bash
+python assignment3/build_static.py
+python assignment3/build_interactive.py
+python assignment3/build_practice.py
+python assignment3/analysis/analyze_results.py
+```
+
+To view the visualizations locally, start a server:
 
 ```bash
 python -m http.server 8000
 ```
 
-The current visualization is then available at:
-
-`http://localhost:8000/assignment2/visualization/iteration2.html`
-
-
-
-## Assignment 3: Interaction and Evaluation
-
-Assignment 3 compares static and interactive versions of the shared-spaces heatmap using a study with 10 participants. See the [Assignment 3 report](assignment3/assignment3.md) for the study design and results.
-
-### Reproducing Assignment 3
-
-Install the Python dependencies using the command in Setup and Reproduction above. From the repository root, run:
-
-    python assignment3/build_static.py
-    python assignment3/build_interactive.py
-    python assignment3/build_practice.py
-    python assignment3/analysis/analyze_results.py
-
-To view the visualizations locally, start a server with `python -m http.server 8000` and open:
-
 - [Static visualization](http://localhost:8000/assignment3/visualization/static.html)
 - [Interactive visualization](http://localhost:8000/assignment3/visualization/interactive.html)
 
+## Assignment 4: Final Visual Analytics Interface and Findings
+
+Assignment 4 combines the earlier visualization designs and evaluation results into a coordinated dashboard for exploring occupancy, noise conditions and changes between observation sessions.
+
+The final interface includes:
+
+- Occupancy heatmap with noise labels.
+- Occupancy distributions and summary statistics.
+- Coordinated selection and observation details.
+- Noise-based highlighting and space focus.
+- Interactive session comparison.
+- Sensitivity analysis to examine the influence of individual sessions on occupancy averages and rankings.
+
+![Final dashboard](assignment-4/figures/dashboard_overview.png)
+
+The [Assignment 4 report](assignment-4/README.md) includes the final interface, three analytical findings, project evolution, technical challenges, development history and extra credit analysis.
+
+### Running the Final Dashboard
+
+From the repository root, run:
+
+```bash
+python assignment-4/build_dashboard.py
+python -m http.server 8000 --directory assignment-4
+```
+
+Open http://localhost:8000 in a browser.
+
+The Assignment 4 dashboard does not require additional Python packages or external visualization libraries.
+
+### Reproducing the Findings
+
+```bash
+python assignment-4/analysis/findings.py
+```
+
+To validate the sensitivity analysis with Python and Node.js installed:
+
+```bash
+python assignment-4/tests/test_sensitivity.py
+```
+
+Additional implementation and testing details are available in [DEVELOPMENT.md](assignment-4/DEVELOPMENT.md).
+
 ## Limitations
 
-The dataset contains 28 observations collected across seven sessions, with uneven coverage across dates and times. The visualizations describe these recorded observations rather than general occupancy patterns across all days or times.
-
-The exploration, alternative designs, and changes made during the two iterations are documented in the Assignment 2 write-up.
+The dataset contains 28 observations collected across seven sessions, with uneven coverage across dates and times. The visualizations and analytical findings describe these recorded observations rather than general occupancy patterns across all days or times.
