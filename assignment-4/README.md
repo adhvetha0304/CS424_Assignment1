@@ -333,15 +333,13 @@ The main stages of development are documented through the following Git commits.
 
 | Commit | Contribution |
 | --- | --- |
-| [4c0d8dd](https://github.com/adhvetha0304/CS424_Assignment1/commit/4c0d8dd) | Assignment 2 documentation |
-| [d940686](https://github.com/adhvetha0304/CS424_Assignment1/commit/d940686) | Assignment 3 visualizations and protocol |
-| [41a5a79](https://github.com/adhvetha0304/CS424_Assignment1/commit/41a5a79) | Participant study results |
-| [f691837](https://github.com/adhvetha0304/CS424_Assignment1/commit/f691837) | Final evaluation and analysis |
 | [c601f14](https://github.com/adhvetha0304/CS424_Assignment1/commit/c601f14) | Data preparation and validation |
 | [d530014](https://github.com/adhvetha0304/CS424_Assignment1/commit/d530014) | Dashboard and coordinated interactions |
 | [8f42648](https://github.com/adhvetha0304/CS424_Assignment1/commit/8f42648) | Reproducible findings |
 | [babd309](https://github.com/adhvetha0304/CS424_Assignment1/commit/babd309) | Technical challenges and testing |
 | [77292f1](https://github.com/adhvetha0304/CS424_Assignment1/commit/77292f1) | Screenshots and regression results |
+| [9533ffa](https://github.com/adhvetha0304/CS424_Assignment1/commit/9533ffa) | Final report and project evolution |
+| [422be30](https://github.com/adhvetha0304/CS424_Assignment1/commit/422be30) | Interactive sensitivity analysis and validation |
 
 ### Project Files
 
@@ -357,6 +355,7 @@ The main stages of development are documented through the following Git commits.
 | [results.json](analysis/results.json) | Numerical results |
 | [figures](figures/) | Supporting screenshots |
 | [DEVELOPMENT.md](DEVELOPMENT.md) | Development process and testing |
+| [test_sensitivity.py](tests/test_sensitivity.py) | Sensitivity validation |
 
 ## Extra Credit: Interactive Sensitivity Analysis
 
@@ -398,6 +397,8 @@ The sensitivity analysis is independent of the noise and space focus controls so
 The calculations were validated by comparing the JavaScript results with independent Python calculations for all eight scenarios, including the original baseline. All mean, percentage change, ranking and influence checks passed.
 
 Additional verification: [Restored baseline](figures/sensitivity_reset.png).
+
+To reproduce the sensitivity validation with Python and Node.js installed, run `python assignment-4/tests/test_sensitivity.py`.
 
 **Limitations:** This analysis evaluates the influence of removing one observed session at a time. It does not provide confidence intervals, establish statistical significance or account for multiple simultaneous exclusions. The limited sampling schedule still prevents conclusions about long-term occupancy patterns.
 
